@@ -1,0 +1,7 @@
+# Demo App keybinds (LIB_INPUT user keybinds): action TAB keys TAB note. Keys by name: F11, Ctrl+S, Escape;
+# more than one: F11|Ctrl+R. Change the keys column only. 'fixed' lines cannot be changed.
+# Delete this file to get the app's defaults back. Key names: LIB_INPUT/Input/Default/keybind_keys.txt
+record	F11	start / pause recording the gameplay
+end_recording	F12	end this recording (the game keeps going)
+next	Escape	close this item and open the next	fixed
+save	Ctrl+S	save

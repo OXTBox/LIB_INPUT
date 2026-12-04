@@ -96,7 +96,7 @@ Saving needs LIB_DATA; without it everything works for the session and `Input.Er
 
 ## Tests
 
-`OXT-BEYOND/tests/t48_lib_input.txt`, headless, in a throwaway Data folder: 113 checks, all pass on
+`OXT-BEYOND/tests/t48_lib_input.txt`, headless, in a throwaway Data folder: 114 checks, all pass on
 OXT-Beyond's engine and on LiveCode 9.6.3. It covers the layers, polling, rebinding, conflicts,
 save and reload, presets, profiles, both faces (built, their buttons used) and Hunter played in
 the Game Player with fed keys.
