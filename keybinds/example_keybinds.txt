@@ -1,0 +1,7 @@
+# Example defaults file an app ships beside its script (LIB_INPUT user keybinds). Tabs between the columns:
+# action TAB keys TAB note [TAB fixed]. Keys by name (LIB_INPUT/Input/Default/keybind_keys.txt): F11, Ctrl+S, Shift+F12;
+# more than one key: F11|Ctrl+R. "fixed" = the person cannot change it (Escape stays Escape).
+record	F11	start / pause recording the gameplay
+end_recording	F12	end this recording (the game keeps going)
+next	Escape	close this item and open the next	fixed
+save	Ctrl+S	save

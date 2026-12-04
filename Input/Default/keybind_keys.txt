@@ -1,0 +1,90 @@
+# LIB_INPUT user keybinds, key names: name TAB rawKey codes (xTalk rawKeyDown) TAB raylib KEY_ number TAB words shown to people
+# One spelling everywhere (the same names as names.txt here, without "key:"; this table adds the raylib numbers).
+# Letters: both codes (no Shift / Shift). Modifiers are not keys here: write them in front, Ctrl+S, Alt+F4, Shift+F11.
+# Read by livecode/lib_user_keybinds.livecodescript (Keys.*) and by any Python reader: plain UTF-8, tabs, # = comment.
+A	97,65	65	A
+B	98,66	66	B
+C	99,67	67	C
+D	100,68	68	D
+E	101,69	69	E
+F	102,70	70	F
+G	103,71	71	G
+H	104,72	72	H
+I	105,73	73	I
+J	106,74	74	J
+K	107,75	75	K
+L	108,76	76	L
+M	109,77	77	M
+N	110,78	78	N
+O	111,79	79	O
+P	112,80	80	P
+Q	113,81	81	Q
+R	114,82	82	R
+S	115,83	83	S
+T	116,84	84	T
+U	117,85	85	U
+V	118,86	86	V
+W	119,87	87	W
+X	120,88	88	X
+Y	121,89	89	Y
+Z	122,90	90	Z
+0	48	48	0
+1	49	49	1
+2	50	50	2
+3	51	51	3
+4	52	52	4
+5	53	53	5
+6	54	54	6
+7	55	55	7
+8	56	56	8
+9	57	57	9
+F1	65470	290	F1
+F2	65471	291	F2
+F3	65472	292	F3
+F4	65473	293	F4
+F5	65474	294	F5
+F6	65475	295	F6
+F7	65476	296	F7
+F8	65477	297	F8
+F9	65478	298	F9
+F10	65479	299	F10
+F11	65480	300	F11
+F12	65481	301	F12
+Escape	65307	256	Escape
+Return	65293	257	Return
+Tab	65289	258	Tab
+Backspace	65288	259	Backspace
+Insert	65379	260	Insert
+Delete	65535	261	Delete
+Right	65363	262	Right Arrow
+Left	65361	263	Left Arrow
+Down	65364	264	Down Arrow
+Up	65362	265	Up Arrow
+PageUp	65365	266	Page Up
+PageDown	65366	267	Page Down
+Home	65360	268	Home
+End	65367	269	End
+Space	32	32	Space
+Pause	65299	284	Pause
+Grave	96	96	` (left of 1)
+Minus	45	45	-
+Equal	61	61	=
+LeftBracket	91	91	[
+RightBracket	93	93	]
+Backslash	92	92	\
+Semicolon	59	59	;
+Apostrophe	39	39	'
+Comma	44	44	,
+Period	46	46	.
+Slash	47	47	/
+KeypadEnter	65421	335	Keypad Enter
+Keypad0	65456	320	Keypad 0
+Keypad1	65457	321	Keypad 1
+Keypad2	65458	322	Keypad 2
+Keypad3	65459	323	Keypad 3
+Keypad4	65460	324	Keypad 4
+Keypad5	65461	325	Keypad 5
+Keypad6	65462	326	Keypad 6
+Keypad7	65463	327	Keypad 7
+Keypad8	65464	328	Keypad 8
+Keypad9	65465	329	Keypad 9

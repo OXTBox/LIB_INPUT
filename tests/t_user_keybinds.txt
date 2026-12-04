@@ -1,0 +1,106 @@
+-- LIB_INPUT user keybinds (k1-01, 3 Dec 2026): command keys a person can change, defaults + the user's file in Data/Keybinds.
+-- Run: python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_INPUT/tests/t_user_keybinds.txt
+-- Writes only in its own folder (tests/_out_keys), never the user's real Data folder.
+local tP, tF, tUser, tText, tDef, tR
+put $HOME & "/projects/" into tP
+put tP & "LIB_INPUT/tests/_out_keys/Data/Keybinds" into tF
+start using stack (tP & "LIB_INPUT/livecode/lib_user_keybinds.livecodescript")
+put ck("normal folder ends in Data/Keybinds", Keys.Folder() ends with "/Data/Keybinds", true) & return after tLog
+Keys.UseFolder tF
+put tF & "/Demo_App_keybinds.txt" into tUser
+if there is a file tUser then delete file tUser
+put ck("user file named after the app (odd chars made safe)", Keys.File("Demo App"), tUser) & return after tLog
+-- key names
+put ck("F11 rawKey", Keys.Codes("F11"), 65480) & return after tLog
+put ck("F12 rawKey", Keys.Codes("f12"), 65481) & return after tLog
+put ck("Escape rawKey", Keys.Codes("Escape"), 65307) & return after tLog
+put ck("a letter has both codes", Keys.Codes("S"), "115,83") & return after tLog
+put ck("name of a code", Keys.NameOf(65480), "F11") & return after tLog
+put ck("Shift letter code names the same key", Keys.NameOf(83) & Keys.NameOf(115), "SS") & return after tLog
+put ck("raylib number F11", Keys.Raylib("F11"), 300) & return after tLog
+put ck("raylib number Escape", Keys.Raylib("Escape"), 256) & return after tLog
+put ck("words", Keys.Words("F11|Ctrl+PageUp"), "F11 or Ctrl+Page Up") & return after tLog
+-- load the app's defaults (the template)
+Keys.Load "Demo App", (tP & "LIB_INPUT/keybinds/example_keybinds.txt")
+put ck("load: no error", the result, empty) & return after tLog
+put ck("actions in file order", Keys.Actions(), "record" & return & "end_recording" & return & "next" & return & "save") & return after tLog
+put ck("F11 = record", Keys.ActionWith(65480, empty), "record") & return after tLog
+put ck("F12 = end_recording", Keys.ActionWith(65481, empty, "Demo App"), "end_recording") & return after tLog
+put ck("Escape = next", Keys.ActionWith(65307, empty), "next") & return after tLog
+put ck("Ctrl+S = save", Keys.ActionWith(115, "Ctrl"), "save") & return after tLog
+put ck("S alone is nothing", Keys.ActionWith(115, empty), empty) & return after tLog
+put ck("Shift+F11 is not F11", Keys.ActionWith(65480, "Shift"), empty) & return after tLog
+put ck("a key with no name is nothing", Keys.ActionWith(12345, empty), empty) & return after tLog
+put ck("live modifiers (none held): F11", Keys.Action(65480), "record") & return after tLog
+put ck("note", Keys.Note("record"), "start / pause recording the gameplay") & return after tLog
+put ck("fixed", Keys.Fixed("next") & Keys.Fixed("record"), "truefalse") & return after tLog
+put ck("first load wrote the user's copy", there is a file tUser, true) & return after tLog
+put textDecode(url ("binfile:" & tUser), "UTF-8") into tText
+put ck("user copy holds every action", tText contains ("record" & tab & "F11" & tab) and tText contains ("next" & tab & "Escape" & tab & "close this item and open the next" & tab & "fixed"), true) & return after tLog
+-- changing keys
+Keys.Bind "record", "F9|ctrl+r"
+put ck("bind: no error", the result, empty) & return after tLog
+put ck("bound keys written clean", Keys.KeysOf("record"), "F9|Ctrl+R") & return after tLog
+put ck("F9 = record now", Keys.ActionWith(65478, empty), "record") & return after tLog
+put ck("Ctrl+R = record", Keys.ActionWith(114, "C"), "record") & return after tLog
+put ck("F11 is free now", Keys.ActionWith(65480, empty), empty) & return after tLog
+Keys.Bind "next", "F5"
+put ck("a fixed action is refused", the result, "next is fixed") & return after tLog
+Keys.Bind "save", "Escape"
+put ck("a fixed action's key is refused", the result, "Escape belongs to next (fixed)") & return after tLog
+Keys.Bind "save", "Hyper"
+put ck("a key with no name is refused", the result, "no key named Hyper") & return after tLog
+Keys.Bind "save", "F9"
+put ck("a clash is allowed", the result, empty) & return after tLog
+put ck("the clash is said", Keys.Clashes(), "F9" & tab & "record,save") & return after tLog
+put ck("the higher line wins a clash", Keys.ActionWith(65478, empty), "record") & return after tLog
+-- read back from the user's file (a new session)
+Keys.Load "Demo App", (tP & "LIB_INPUT/keybinds/example_keybinds.txt")
+put ck("user keys read back", Keys.KeysOf("record") & "/" & Keys.KeysOf("save"), "F9|Ctrl+R/F9") & return after tLog
+-- a hand-edited user file: fixed lines and unknown actions are ignored, bad keys left out
+put "# edited by hand" & return & "next" & tab & "F1" & return & "fly" & tab & "F2" & return & "save" & tab & "Ctrl+Nope" & return & "end_recording" & tab & "shift+f12" & return into tText
+put textEncode(tText, "UTF-8") into url ("binfile:" & tUser)
+Keys.Load "Demo App", (tP & "LIB_INPUT/keybinds/example_keybinds.txt")
+put ck("hand edit: Shift+F12 ends the recording", Keys.ActionWith(65481, "Shift"), "end_recording") & return after tLog
+put ck("hand edit: a fixed key stays", Keys.KeysOf("next"), "Escape") & return after tLog
+put ck("hand edit: a bad key keeps the default", Keys.KeysOf("save"), "Ctrl+S") & return after tLog
+put ck("hand edit: lines left out are said", Keys.Error() contains "fly" and Keys.Error() contains "save", true) & return after tLog
+put ck("hand edit: actions not in the file keep the default", Keys.KeysOf("record"), "F11") & return after tLog
+-- a hand edit that puts the fixed Escape on another action: Escape still means next
+put "record" & tab & "Escape|F7" & return into tText
+put textEncode(tText, "UTF-8") into url ("binfile:" & tUser)
+Keys.Load "Demo App", (tP & "LIB_INPUT/keybinds/example_keybinds.txt")
+put ck("a fixed key cannot be taken by a file: Escape = next", Keys.ActionWith(65307, empty), "next") & return after tLog
+put ck("the rest of that line is kept", Keys.KeysOf("record"), "F7") & return after tLog
+put ck("the taken fixed key is said", Keys.Error() contains "Escape is fixed", true) & return after tLog
+-- reset
+Keys.Reset
+put ck("reset: defaults back", Keys.KeysOf("end_recording") & "/" & Keys.KeysOf("record"), "F12/F11") & return after tLog
+-- two apps at once (the launcher and a game)
+put "jump" & tab & "Space" & tab & "jump" & return & "console" & tab & "F4" & tab & "the console" into tDef
+Keys.Load "Other", tDef
+put ck("defaults given as text", the result, empty) & return after tLog
+put ck("the other app's key", Keys.ActionWith(65473, empty, "Other"), "console") & return after tLog
+put ck("the first app untouched", Keys.ActionWith(65480, empty, "Demo App"), "record") & return after tLog
+put ck("F11 is not the other app's", Keys.ActionWith(65480, empty, "Other"), empty) & return after tLog
+Keys.Load "Missing", (tF & "/no_such_defaults.txt")
+put ck("a missing defaults file says why", the result begins with "no defaults file", true) & return after tLog
+-- keybind_keys.txt: every row has codes and a raylib number
+put textDecode(url ("binfile:" & tP & "LIB_INPUT/Input/Default/keybind_keys.txt"), "UTF-8") into tText
+put 0 into tR
+set the itemDel to tab
+repeat for each line tDef in tText
+   if tDef is empty or char 1 of tDef is "#" then next repeat
+   if item 2 of tDef is empty or item 3 of tDef is not a number then add 1 to tR
+end repeat
+set the itemDel to ","
+put ck("keybind_keys.txt: every row complete", tR, 0) & return after tLog
+-- with LIB_DATA in use, the user's files sit in its Data folder
+Keys.UseFolder empty
+start using stack (tP & "LIB_DATA/livecode/lib_data.livecodescript")
+Data.UseRoot (tP & "LIB_INPUT/tests/_out_keys/DataRoot")
+put ck("LIB_DATA in use: its Data folder", Keys.Folder(), tP & "LIB_INPUT/tests/_out_keys/DataRoot/Keybinds") & return after tLog
+Data.UseRoot empty
+stop using stack "LIB_DATA"
+put ck("LIB_DATA gone: Documents/Data again", Keys.Folder() ends with "/Data/Keybinds", true) & return after tLog
+return tLog

@@ -105,6 +105,23 @@ the Game Player with fed keys.
 cd ~/projects/OXT-BEYOND/tests && python3 -I oxt_headless.py --engine both t48_lib_input.txt
 ```
 
+## User keybinds: the person's own override of our keys (3 Dec 2026)
+
+Our defaults are built into each app; a person changes them in one plain text file, no window needed:
+`Documents/Data/Keybinds/<App>_keybinds.txt` (LIB_DATA's Data folder when in use), written from the app's
+defaults the first time, deleted = the defaults back. Commands first: one press = one named action.
+
+    start using stack "<projects>/LIB_INPUT/livecode/lib_user_keybinds.livecodescript"
+    Keys.Load "MyApp", tFolder & "/MyApp_keybinds.txt"     -- the app's defaults, then the user's file
+    on rawKeyDown pKey
+       switch Keys.Action(pKey, "MyApp")                   -- "record", "save" ... or empty
+
+A line: `action TAB keys TAB note [TAB fixed]`, keys by name (`F11`, `Ctrl+S`, `F11|Ctrl+R`; names and raylib
+numbers in `Input/Default/keybind_keys.txt`). `fixed` = never changed (Escape). Plan and answers:
+`keybinds/PLAN.md`; keys written into our code today: `keybinds/CATALOGUE.md`; the form:
+`keybinds/example_keybinds.txt`. Test: `python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both
+tests/t_user_keybinds.txt` (54 checks).
+
 ## Licence
 
 GPL-3.0 (see `LICENSE`), because the xTalk work here is built on the GPL-licensed LiveCode Community 9 engine. Copyright (c) 2026 xAction.
