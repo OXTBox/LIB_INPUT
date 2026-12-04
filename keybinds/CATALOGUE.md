@@ -10,7 +10,7 @@ not a key, it stays where it is.
 
 | Where | Keys | Bubble |
 |---|---|---|
-| Sequential Runner front script (`LIB_GIF/livecode/runner_keys.livecodescript`) | Escape = next (fixed); F11 record on/off, F12 end the recording (new) | k1-02 |
+| Sequential Runner front script (`LIB_GIF/livecode/runner_keys.livecodescript`) | Escape = next (fixed); F11 record on/off, F12 end the recording | k1-02 DONE (3 Dec): the first app on user keybinds |
 | Game Player (`LIB_DEV/livecode/game_player.livecodescript`) | Escape = pause (fixed), F4 = console, Tab guard | later |
 
 ## Every file with its own key handler
