@@ -632,8 +632,11 @@ function Input.Profiles
          if char 1 of tName is not "." then put tName & return after tOut
       end repeat
    end if
-   if "Default" is not among the lines of tOut then put "Default" & return before tOut
-   delete the last char of tOut
+   -- folders come in the disk's own order: sorted, Default always first
+   filter tOut without "Default"
+   sort lines of tOut
+   put "Default" & return before tOut
+   if the last char of tOut is return then delete the last char of tOut
    return tOut
 end Input.Profiles
 

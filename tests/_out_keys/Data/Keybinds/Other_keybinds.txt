@@ -1,0 +1,5 @@
+# Other keybinds (LIB_INPUT user keybinds): action TAB keys TAB note. Keys by name: F11, Ctrl+S, Escape;
+# more than one: F11|Ctrl+R. Change the keys column only. 'fixed' lines cannot be changed.
+# Delete this file to get the app's defaults back. Key names: LIB_INPUT/Input/Default/keybind_keys.txt
+jump	Space	jump
+console	F4	the console
