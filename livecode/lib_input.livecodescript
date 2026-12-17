@@ -31,6 +31,8 @@ script "LIB_INPUT"
 --   Input.Bindings(a, pSide)    the raw inputs, commas; pSide "pos" (a button's only side) or "neg"
 --   Input.Words(a, pSide)       the same in words: "Space, Left Mouse, A"
 --   Input.Label(pRaw)           one raw input in words
+--   Input.Lines()               title <tab> action,side: the lines a face shows (an axis: two)
+--   Input.KeyRaw(pCode)         a rawKeyDown number as a raw input ("key:Space")
 --   Input.Bind a, pSide, pRaw   add;  Input.Unbind a, pSide, pRaw  take away (no pRaw: all of that side)
 --   Input.SetBindings a, pSide, pList
 --   Input.Conflicts()           raw <tab> action,action  for every input on more than one action
@@ -404,6 +406,29 @@ function Input.Words pAction, pSide
    delete char -2 to -1 of tOut
    return tOut
 end Input.Words
+
+-- the lines a settings face shows (s1-26, 16 Dec): title <tab> action,side, a line each; an axis has two
+-- (its neg side, then its pos side), as in the app face
+function Input.Lines
+   local tName, tNeg, tPos, tOut
+   repeat for each line tName in sOrder
+      if sAct[tName]["kind"] is "axis" then
+         inputSideTitles tName, tNeg, tPos
+         put tNeg & tab & tName & ",neg" & return & tPos & tab & tName & ",pos" & return after tOut
+      else
+         put sAct[tName]["title"] & tab & tName & ",pos" & return after tOut
+      end if
+   end repeat
+   delete the last char of tOut
+   return tOut
+end Input.Lines
+
+-- the raw input of a key code (rawKeyDown's number): "key:Space"; a key not in the table: "key:#<code>"
+function Input.KeyRaw pCode
+   inputNames
+   if sCodeRaw[pCode] is not empty then return sCodeRaw[pCode]
+   return "key:#" & pCode
+end Input.KeyRaw
 
 -------------------------------------------------------------------- changing bindings
 
@@ -969,7 +994,13 @@ command Input.Rebind pAction, pSide, pRaw
    repeat for each item tOld in sAct[pAction][tSide]
       if (tOld begins with "pad:") is not tIsPad then put tOld & comma after tList
    end repeat
-   put pRaw after tList
+   -- keys and mouse first, then the controller (s1-26: "J, Left Stick Left", as the app's file writes them)
+   if tIsPad then
+      put pRaw after tList
+   else
+      put pRaw & comma before tList
+      delete the last char of tList
+   end if
    put inputList(tList) into sAct[pAction][tSide]
    return empty
 end Input.Rebind
@@ -1095,7 +1126,7 @@ private function inputOrNothing pWords
    return pWords
 end inputOrNothing
 
--- the names of an axis' two lines: a title "Left / Right" gives both, else "<title> -" and "<title> +"
+-- the names of an axis' two lines: a title "Left / Right" gives both ("Move left / right": Move left, Move right), else "<title> -" and "<title> +"
 private command inputSideTitles pAction, @rNeg, @rPos
    local tTitle, tAt
    put sAct[pAction]["title"] into tTitle
@@ -1103,6 +1134,10 @@ private command inputSideTitles pAction, @rNeg, @rPos
    if tAt > 0 then
       put char 1 to tAt - 1 of tTitle into rNeg
       put char tAt + 3 to -1 of tTitle into rPos
+      -- "Move left / right": "Move left" and "Move right" (s1-26), "Left / Right" stays as it is
+      if the number of words of rPos is 1 and the number of words of rNeg > 1 then
+         put word 1 to -2 of rNeg && rPos into rPos
+      end if
    else
       put tTitle && "-" into rNeg
       put tTitle && "+" into rPos
