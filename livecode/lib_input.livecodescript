@@ -1126,7 +1126,7 @@ private function inputOrNothing pWords
    return pWords
 end inputOrNothing
 
--- the names of an axis' two lines: a title "Left / Right" gives both ("Move left / right": Move left, Move right), else "<title> -" and "<title> +"
+-- the names of an axis' two lines: a title "Left / Right" gives both, else "<title> -" and "<title> +"
 private command inputSideTitles pAction, @rNeg, @rPos
    local tTitle, tAt
    put sAct[pAction]["title"] into tTitle
@@ -1134,10 +1134,6 @@ private command inputSideTitles pAction, @rNeg, @rPos
    if tAt > 0 then
       put char 1 to tAt - 1 of tTitle into rNeg
       put char tAt + 3 to -1 of tTitle into rPos
-      -- "Move left / right": "Move left" and "Move right" (s1-26), "Left / Right" stays as it is
-      if the number of words of rPos is 1 and the number of words of rNeg > 1 then
-         put word 1 to -2 of rNeg && rPos into rPos
-      end if
    else
       put tTitle && "-" into rNeg
       put tTitle && "+" into rPos
